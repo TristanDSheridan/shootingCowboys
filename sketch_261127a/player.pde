@@ -10,8 +10,8 @@ class Player {
   //Constructor:
   Player(float tempX, float tempY) {
     location = new PVector(tempX, tempY); //Initialize the location
-    acceleration = new PVector (5, 5); //Initialize the acceleration
-    size = 50; //Initialize the size
+    acceleration = new PVector (3, 3); //Initialize the acceleration
+    size = 25; //Initialize the size
     c = color(0, 200, 255); //Initialize the color
     moveLeft = false; //Start the left movement as false
     moveRight = false; // Start the right movement as false
