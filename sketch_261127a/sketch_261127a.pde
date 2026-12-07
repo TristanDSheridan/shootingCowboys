@@ -1,6 +1,7 @@
 ////Declaration Space////
 //Locations//
 Player playerCharacter; //Create a player character variable.
+Bandit banditCharacter;
 Tree[] trees = new Tree[4];
 
 //Sprites
@@ -14,7 +15,9 @@ void setup() {
   //Setup Player
   rectMode(CENTER); //Set rectangles to CENTER drawing mode
   playerCharacter = new Player(200, 335); //Initialize the player's character
-
+  
+  //Setup Bandit
+  banditCharacter = new Bandit(200, 50);
 
   //Setup Trees
 
@@ -42,6 +45,8 @@ void draw() {
   playerCharacter.movePlayer(); //Call function to move player
   playerCharacter.drawPlayer(); //Call function to draw the player
   playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
+  
+  banditCharacter.drawBandit(); //Call function to draw the Bandit
 }
 
 void keyPressed() {

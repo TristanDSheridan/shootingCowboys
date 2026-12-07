@@ -1,5 +1,7 @@
 class Player {
-  //Declaration Zone
+ 
+  //Declaration Zone//
+  
   PVector location; //PVector that tracks the player's location
   PVector acceleration; //PVector that tracks the player's movement speed
   float size; //float for the size of the player
@@ -8,7 +10,8 @@ class Player {
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   boolean moveUp; //Boolean variable to keep track of if moving up
   boolean moveDown; //Boolean variable to keep track of if moving down
-
+  
+///////////////////////
   //Constructor:
   Player(float tempX, float tempY) {
     location = new PVector(tempX, tempY); //Initialize the location
