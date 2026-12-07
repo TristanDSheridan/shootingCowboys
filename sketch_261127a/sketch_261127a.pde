@@ -24,7 +24,6 @@ void setup() {
 
   //Setup Trees
 
-
   treeImage = loadImage("tree stump.png"); //Initialize the tree sprite
   imageMode(CENTER);
   trees[0] = new Tree(180, 100); // Initialize the top-left tree
@@ -60,8 +59,14 @@ void draw() {
     if (b.location.y < 0) {
       bullets.remove(b);
     }
+
+    for (int i2 = 0; i2 < trees.length; i2++) {
+      float distance = dist(b.location.x, b.location.y, trees[i2].location.x, trees[i2].location.y);
+      if (distance < b.size.x + trees[i2].size/2) {
+        bullets.remove(b);
+      }
+    }
   }
-  
 }
 
 void keyPressed() {
@@ -89,14 +94,13 @@ void keyPressed() {
   }
 
   // Shooting //
-  // if the spacebar is pressed & the size of the bullets arraylist is less than 3, 
+  // if the spacebar is pressed & the size of the bullets arraylist is less than 3,
   // add a bullet to the arraylist at the player's location.
-  //This ensures more than 3 bullets cannot occupy the screen at a time. 
-  
+  //This ensures more than 3 bullets cannot occupy the screen at a time.
+
   if (key == ' ' && bullets.size() < 3) {
     bullets.add(new Bullet(playerCharacter.location.x, playerCharacter.location.y));
   }
-
 }
 
 
