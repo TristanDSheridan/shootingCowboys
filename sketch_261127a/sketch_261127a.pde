@@ -4,8 +4,11 @@ Player playerCharacter; //Create a player character variable.
 Bandit banditCharacter;
 Tree[] trees = new Tree[4];
 
-//Sprites
+//Sprites//
 PImage treeImage;
+
+//Bullets//
+ArrayList<Bullet> bullets = new ArrayList<Bullet>();
 
 /////////////////////////
 
@@ -15,7 +18,7 @@ void setup() {
   //Setup Player
   rectMode(CENTER); //Set rectangles to CENTER drawing mode
   playerCharacter = new Player(200, 335); //Initialize the player's character
-  
+
   //Setup Bandit
   banditCharacter = new Bandit(200, 50);
 
@@ -45,11 +48,26 @@ void draw() {
   playerCharacter.movePlayer(); //Call function to move player
   playerCharacter.drawPlayer(); //Call function to draw the player
   playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
-  
+
   banditCharacter.drawBandit(); //Call function to draw the Bandit
+
+  for (int i = 0; i < bullets.size(); i++) {
+    Bullet b = bullets.get(i);
+    b.drawBullet();
+    b.moveBullet();
+    b.speedUpBullet();
+
+    if (b.location.y < 0) {
+      bullets.remove(b);
+    }
+  }
+  
 }
 
 void keyPressed() {
+
+  // Movement //
+
   // if the a key is pressed or the LEFT arrowkey, set moveLeft function inside the class to true
   if (key == 'a' || key == 'A' || keyCode == LEFT) {
     playerCharacter.moveLeft = true;
@@ -69,10 +87,23 @@ void keyPressed() {
   if (key == 's' || key == 'S' || keyCode == DOWN) {
     playerCharacter.moveDown = true;
   }
+
+  // Shooting //
+  // if the spacebar is pressed & the size of the bullets arraylist is less than 3, 
+  // add a bullet to the arraylist at the player's location.
+  //This ensures more than 3 bullets cannot occupy the screen at a time. 
+  
+  if (key == ' ' && bullets.size() < 3) {
+    bullets.add(new Bullet(playerCharacter.location.x, playerCharacter.location.y));
+  }
+
 }
 
 
 void keyReleased() {
+
+  // Movement //
+
   //if the a key is released or the LEFT arrowkey, set moveLeft function inside the class to false
   if (key == 'a' || key == 'A' || keyCode == LEFT) {
     playerCharacter.moveLeft = false;
@@ -96,7 +127,7 @@ void keyReleased() {
 void drawBackground1() {
   background(31, 164, 70); //Set background to Green
   fill(252, 240, 178); //Beige
-  rect(200, 200, 400, 100);//Draw the sandpit
+  rect(198, 200, 405, 100);//Draw the sandpit
   fill(26, 123, 255); //Blue
-  rect(200, 200, 400, 20); //Draw the River
+  rect(198, 200, 405, 20); //Draw the River
 }
