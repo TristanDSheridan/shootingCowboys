@@ -32,15 +32,16 @@ void setup() {
 }
 
 void draw() {
-  background(31, 164, 70); //Set background to Green
+  drawBackground1();
 
   //Draw each tree using for loop
   for (int i = 0; i < trees.length; i++) {
     trees[i].drawTree();
   }
-  
+
   playerCharacter.movePlayer(); //Call function to move player
   playerCharacter.drawPlayer(); //Call function to draw the player
+  playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
 }
 
 void keyPressed() {
@@ -52,6 +53,16 @@ void keyPressed() {
   // if the d key is pressed or the RIGHT arrowkey, set moveRight function inside the class to true
   if (key == 'd' || key == 'D' || keyCode == RIGHT) {
     playerCharacter.moveRight = true;
+  }
+
+  // if the w key is pressed or the UP arrowkey, set moveUP function inside the player class to true
+  if (key == 'w' || key == 'W' || keyCode == UP) {
+    playerCharacter.moveUp = true;
+  }
+
+  // if the s key is pressed or the DOWN arrowkey, set moveDown function inside the player class to true
+  if (key == 's' || key == 'S' || keyCode == DOWN) {
+    playerCharacter.moveDown = true;
   }
 }
 
@@ -65,4 +76,22 @@ void keyReleased() {
   if (key == 'd' || key == 'D' || keyCode == RIGHT) {
     playerCharacter.moveRight = false;
   }
+
+  // if the w key is released or the UP arrowkey, set moveUP function inside the player class to false
+  if (key == 'w' || key == 'W' || keyCode == UP) {
+    playerCharacter.moveUp = false;
+  }
+
+  // if the s key is released or the DOWN arrowkey, set moveDown function inside the player class to false
+  if (key == 's' || key == 'S' || keyCode == DOWN) {
+    playerCharacter.moveDown = false;
+  }
+}
+
+void drawBackground1() {
+  background(31, 164, 70); //Set background to Green
+  fill(252, 240, 178); //Beige
+  rect(200, 200, 400, 100);//Draw the sandpit
+  fill(26, 123, 255); //Blue
+  rect(200, 200, 400, 20); //Draw the River
 }

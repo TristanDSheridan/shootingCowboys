@@ -1,15 +1,19 @@
 class Player {
   //Declaration Zone
   PVector location; //PVector that tracks the player's location
-  PVector acceleration; //PVector that tracks the player's movement
+  PVector acceleration; //PVector that tracks the player's movement speed
   float size; //float for the size of the player
   color c; //colour for the player (might replace with sprites)
   boolean moveLeft; //Boolean variable to keep track of if moving left is true
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
+  boolean moveUp; //Boolean variable to keep track of if moving up
+  boolean moveDown; //Boolean variable to keep track of if moving down
 
   //Constructor:
   Player(float tempX, float tempY) {
     location = new PVector(tempX, tempY); //Initialize the location
+
+
     acceleration = new PVector (3, 3); //Initialize the acceleration
     size = 25; //Initialize the size
     c = color(0, 200, 255); //Initialize the color
@@ -25,12 +29,33 @@ class Player {
 
   //Function to move the player only when specific keys are pressed
   void movePlayer() {
+    
+    PVector direction = new PVector(0, 0); //Temporary PVector to keep track of a standardized to 1 movement system
+    
+    //If moving a certain direction, change the direction variables to either be + or - 1.
+    
     if (moveLeft) {
-      location.x -= acceleration.x;
+      direction.x -= 1;
     }
 
     if (moveRight) {
-      location.x += acceleration.x;
+      direction.x += 1;
     }
+    if (moveUp) {
+      direction.y -= 1;
+    }
+    if (moveDown) {
+      direction.y += 1;
+    }
+    
+    direction.normalize(); //Normalize the vector so that if moving diagonally, you are not moving faster. 
+    direction.mult(acceleration.x); //Multiply the normalized direction by the acceleration speed to move at desired speed
+    location.add(direction); //Add the accelerated direction move into location. 
+    
+  }
+  //check boundaries
+  void checkBounds() {
+    location.x = constrain(location.x, 0 + size/2, width - size/2);
+    location.y = constrain(location.y, 230, height - size/2);
   }
 }
