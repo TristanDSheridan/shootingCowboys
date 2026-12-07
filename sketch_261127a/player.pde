@@ -10,13 +10,13 @@ class Player {
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   boolean moveUp; //Boolean variable to keep track of if moving up
   boolean moveDown; //Boolean variable to keep track of if moving down
+  float health;
   
 ///////////////////////
   //Constructor:
   Player(float tempX, float tempY) {
     location = new PVector(tempX, tempY); //Initialize the location
-
-
+    health = 5; //Set player health to 5
     acceleration = new PVector (3, 3); //Initialize the acceleration
     size = 25; //Initialize the size
     c = color(0, 200, 255); //Initialize the color

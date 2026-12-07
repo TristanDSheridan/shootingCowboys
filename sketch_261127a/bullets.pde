@@ -8,8 +8,8 @@ class Bullet {
 
   Bullet(float tempX, float tempY) {
     location = new PVector(tempX, tempY);
-    velocity = new PVector(1, 1);
-    acceleration = new PVector(0.2, 0.2);
+    velocity = new PVector(0.5, 0.5);
+    acceleration = new PVector(0.1, 0.1);
     size = new PVector(3, 8);
     c = color(255, 255, 0);
   }
