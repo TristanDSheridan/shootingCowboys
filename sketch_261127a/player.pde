@@ -10,7 +10,7 @@ class Player {
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   boolean moveUp; //Boolean variable to keep track of if moving up
   boolean moveDown; //Boolean variable to keep track of if moving down
-  float health;
+  int health;
 
   ///////////////////////
   //Constructor:

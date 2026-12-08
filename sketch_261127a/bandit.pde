@@ -11,8 +11,9 @@ class Bandit {
   boolean moveLeft; //Boolean variable to keep track of if moving left is true
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   int walkingFrame; // Keeps track of the current walking frame
-  float health; //Float for the Bandit's health value.
+  int health; //Float for the Bandit's health value.
   float shootCD; //Cooldown for shooting
+  int shootSpeed; //Rate of fire for bullet reset when checked against shootCD
 
 
   ///////////////////////
@@ -21,13 +22,14 @@ class Bandit {
 
     location = new PVector(tempX, tempY); //initialize the initial location
     velocity = new PVector(2, 2); //initialize the speed of movement
-    acceleration = new PVector(0.2, 0.2); //initialize the acceleration value
+    acceleration = new PVector(0.5, 0.5); //initialize the acceleration value
     size = 25; //Initialize the size
     moveLeft = true; //Set moving left to true initially
     moveRight = false; //Set moving right to false initially
     health = 5; // Set Bandit health to 5
     shootCD = 0;
     walkingFrame = 1;
+    shootSpeed = 45;
   }
 
   void drawBandit() {
@@ -63,7 +65,7 @@ class Bandit {
     }
 
     boolean shootTimer() {
-      if (shootCD > 45 ) {
+      if (shootCD > shootSpeed ) {
         shootCD = 0;
         return true;
       } else

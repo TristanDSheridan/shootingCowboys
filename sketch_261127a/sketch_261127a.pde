@@ -8,9 +8,15 @@ boolean youWin;
 
 //Sprites//
 PImage treeImage;
+
 PImage[] playerImage;
+PImage[] playerLivesUI;
+livesCounter playerLives;
+
 PImage[] banditImage;
 PImage[] banditImageInvinc;
+PImage[] banditLivesUI;
+livesCounter banditLives;
 
 //Bullets//
 ArrayList<Bullet> allyBullets = new ArrayList<Bullet>();
@@ -25,7 +31,7 @@ void setup() {
   gameOver = false;
   youWin = false;
 
-  //Setup Player
+  //Setup Player //
   rectMode(CENTER); //Set rectangles to CENTER drawing mode
   playerCharacter = new Player(200, 335); //Initialize the player's character
   playerImage = new PImage[7];
@@ -33,6 +39,19 @@ void setup() {
   for (int i = 1; i < playerImage.length; i++) {
     playerImage[i] = loadImage("playerwalk" + (i) + ".png");
   }
+
+  //Setup player & bandit lives ui //
+  playerLivesUI = new PImage[6];
+  banditLivesUI = new PImage[6];
+  for (int i = 0; i < playerLivesUI.length; i++) {
+    playerLivesUI[i] = loadImage("X" + (i) + ".png");
+    banditLivesUI[i] = loadImage("BX" + (i) + ".png");
+  }
+
+  playerLives = new livesCounter(50, 370, "Player");
+  banditLives = new livesCounter(50, 20, "Bandit");
+
+
 
   //Setup Bandit
   banditCharacter = new Bandit(200, 50); //Initialize the enemy bandit.
@@ -44,7 +63,7 @@ void setup() {
     banditImage[i] = loadImage("banditwalk" + (i) + ".png");
     banditImageInvinc[i] = loadImage("banditInvincWalk" + (i) + ".png");
   }
-  
+
 
   //Setup Trees
   treeImage = loadImage("tree stump.png"); //Initialize the tree sprite
@@ -57,7 +76,7 @@ void setup() {
   //Credits://
   //Tree Stump image by ConcernedApe, creator of Stardew Valley.
   //Sprite downloaded from spriters-resource.com: https://www.spriters-resource.com/pc_computer/stardewvalley/asset/88632/
-  
+
   //Cowboy sprites by Square for game: Live-A-Live.
   //Sprites downloaded from spriters-resource.com: https://www.spriters-resource.com/nintendo_switch/livealive/asset/179993/
 }
@@ -84,6 +103,8 @@ void draw() {
     playerCharacter.drawPlayer(); //Call function to draw the player
     playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
     allyBulletMechanics(); //Handle all the shooting mechanics
+    playerLives.checkImage();
+    playerLives.drawCounter();
 
     //Bandit//
     banditCharacter.drawBandit(); //Call function to draw the Bandit
@@ -91,6 +112,8 @@ void draw() {
     banditCharacter.checkBounds(); //Makes sure the bandit cannot leave the screen
     banditCharacter.invincCooldown(); //
     enemyBulletMechanics();
+    banditLives.checkImage();
+    banditLives.drawCounter();
   }
   if (banditCharacter.health <= 0) {
     youWin = true;
@@ -202,6 +225,8 @@ void allyBulletMechanics() {
       allyBullets.remove(b);
       if (banditCharacter.invinc == false) {
         banditCharacter.health -= 1;
+        banditCharacter.velocity.add(banditCharacter.acceleration);
+        banditCharacter.shootSpeed -= 10;
         banditCharacter.invinc = true;
       }
     }
