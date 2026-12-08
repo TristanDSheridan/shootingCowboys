@@ -107,8 +107,9 @@ void draw() {
     playerLives.drawCounter();
 
     //Bandit//
-    banditCharacter.drawBandit(); //Call function to draw the Bandit
+    banditCharacter.returnToCenter(); //Return the bandit to center if hit or a random variable tells it to
     banditCharacter.moveBandit(); //Call function to move the Bandit
+    banditCharacter.drawBandit(); //Call function to draw the Bandit
     banditCharacter.checkBounds(); //Makes sure the bandit cannot leave the screen
     banditCharacter.invincCooldown(); //
     enemyBulletMechanics();
