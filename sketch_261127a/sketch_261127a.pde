@@ -231,9 +231,7 @@ void enemyBulletMechanics() {
     float distancePlayerxBullet = dist(bb.location.x, bb.location.y, playerCharacter.location.x, playerCharacter.location.y);
     if (distancePlayerxBullet < bb.size.y + playerCharacter.size/2) {
       banditBullets.remove(bb);
-      if (banditCharacter.invinc == false) {
-        playerCharacter.health -= 1;
-      }
+      playerCharacter.health -= 1;
     }
   }
 }
