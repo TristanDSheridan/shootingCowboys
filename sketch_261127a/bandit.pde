@@ -13,6 +13,7 @@ class Bandit {
   boolean moveLeft; //Boolean variable to keep track of if moving left is true
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   float health; //Float for the Bandit's health value.
+  float shootCD; //Cooldown for shooting
 
 
   ///////////////////////
@@ -28,7 +29,7 @@ class Bandit {
     moveLeft = true; //Set moving left to true initially
     moveRight = false; //Set moving right to false initially
     health = 5; // Set Bandit health to 5
-    
+    shootCD = 0;
   }
 
   void drawBandit() {
@@ -59,7 +60,16 @@ class Bandit {
     }
   }
 
-//Timer to keep track of the invincibility. Removes invincibility status after a few seconds. 
+  boolean shootTimer() {
+    if (shootCD > 45 ) {
+      shootCD = 0;
+      return true;
+    } else
+      shootCD++;
+    return false;
+  }
+
+  //Timer to keep track of the invincibility. Removes invincibility status after a few seconds.
   void invincCooldown() {
     if (invincTimer > 240) {
       invinc = false;

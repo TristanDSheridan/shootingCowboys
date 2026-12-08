@@ -10,7 +10,8 @@ boolean youWin;
 PImage treeImage;
 
 //Bullets//
-ArrayList<Bullet> bullets = new ArrayList<Bullet>();
+ArrayList<Bullet> allyBullets = new ArrayList<Bullet>();
+ArrayList<Bullet> banditBullets = new ArrayList<Bullet>();
 
 /////////////////////////
 
@@ -47,7 +48,6 @@ void draw() {
   } else if ( youWin == true) {
     fill(200);
     rect(width/2, height/2, 300, 300);
-  
   } else {
 
     drawBackground1();
@@ -61,56 +61,20 @@ void draw() {
     playerCharacter.movePlayer(); //Call function to move player
     playerCharacter.drawPlayer(); //Call function to draw the player
     playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
+    allyBulletMechanics(); //Handle all the shooting mechanics
 
     //Bandit//
     banditCharacter.drawBandit(); //Call function to draw the Bandit
     banditCharacter.moveBandit(); //Call function to move the Bandit
     banditCharacter.checkBounds(); //Makes sure the bandit cannot leave the screen
-    banditCharacter.invincCooldown();
-
-    //Bullet mechanics//
-    //Loop through every bullet with int i
-    for (int i = 0; i < bullets.size(); i++) {
-      Bullet b = bullets.get(i); //Make Bullet b hold the value of the current bullet from the arraylist
-      b.drawBullet(); // Call the function to draw the current bullet
-      b.moveBullet(); //Call the function to move the current bullet
-      b.speedUpBullet(); //Call the function to speedup the current bullet
-
-      // If the bullet leaves the screen, remove it from the arraylist
-      if (b.location.y < 0) {
-        bullets.remove(b);
-      }
-
-      //If the bullet hits the bandit, remove the bullet and the bandit's health lowers.
-      float distanceBanditxBullet = dist(b.location.x, b.location.y, banditCharacter.location.x, banditCharacter.location.y);
-      if (distanceBanditxBullet < b.size.y + banditCharacter.size) {
-        bullets.remove(b);
-        if (banditCharacter.invinc == false) {
-          banditCharacter.health -= 1;
-          banditCharacter.invinc = true;
-        }
-      }
-
-      //Loop through each index of the array trees with i2
-      for (int i2 = 0; i2 < trees.length; i2++) {
-
-        //Make a float to calculate the distance between the current bullet's location (b) and the current tree's (i2)-
-        // -location in the loop.
-        float distanceTreexBullet = dist(b.location.x, b.location.y, trees[i2].location.x, trees[i2].location.y);
-
-        //If the distance is less than the size of the current bullet and tree, remove the bullet.
-        if (distanceTreexBullet < b.size.y + trees[i2].size/2) {
-          bullets.remove(b);
-        }
-      }
-    }    
-    if (banditCharacter.health <= 0) {
-      youWin = true;
-    }
+    banditCharacter.invincCooldown(); //
+    enemyBulletMechanics();
   }
-  
-  println(banditCharacter.health);
+  if (banditCharacter.health <= 0) {
+    youWin = true;
+  }
 }
+
 
 void keyPressed() {
 
@@ -140,22 +104,22 @@ void keyPressed() {
   // if the spacebar is pressed & the size of the bullets arraylist is less than 3,
   // add a bullet to the arraylist at the player's location.
   //This ensures more than 3 bullets cannot occupy the screen at a time.
-  if (key == ' ' && bullets.size() < 3) {
-    bullets.add(new Bullet(playerCharacter.location.x, playerCharacter.location.y));
+  if (key == ' ' && allyBullets.size() < 3) {
+    allyBullets.add(new Bullet(playerCharacter.location.x, playerCharacter.location.y));
   }
-  
-  
+
+
   //Restart the game //
-  if ((key == 'r' || key == 'R') && (gameOver || youWin)){
-  gameOver = false;
-  youWin = false;
-  banditCharacter.health = 5;
-  playerCharacter.health = 5;
-  playerCharacter = new Player(200, 335); //Remake the player's character
-  banditCharacter = new Bandit(200, 50); //Remakle the Bandit
-  bullets = new ArrayList<Bullet>();
+  if ((key == 'r' || key == 'R') && (gameOver || youWin)) {
+    gameOver = false;
+    youWin = false;
+    banditCharacter.health = 5;
+    playerCharacter.health = 5;
+    playerCharacter = new Player(200, 335); //Remake the player's character
+    banditCharacter = new Bandit(200, 50); //Remakle the Bandit
+    allyBullets = new ArrayList<Bullet>();
+    banditBullets = new ArrayList<Bullet>();
   }
-  
 }
 
 
@@ -189,4 +153,72 @@ void drawBackground1() {
   rect(198, 200, 405, 100);//Draw the sandpit
   fill(26, 123, 255); //Blue
   rect(198, 200, 405, 20); //Draw the River
+}
+
+//Ally bullet mechanics//
+//Loop through every bullet with int i
+void allyBulletMechanics() {
+  for (int i = 0; i < allyBullets.size(); i++) {
+    Bullet b = allyBullets.get(i); //Make Bullet b hold the value of the current bullet from the arraylist
+    b.allyBulletChecker = true; //Make it so the bullets go up.
+    b.drawBullet(); // Call the function to draw the current bullet
+    b.moveBullet(); //Call the function to move the current bullet
+    b.speedUpBullet(); //Call the function to speedup the current bullet
+
+    // If the bullet leaves the screen, remove it from the arraylist
+    if (b.location.y < 0) {
+      allyBullets.remove(b);
+    }
+
+    //If the bullet hits the bandit, remove the bullet and the bandit's health lowers.
+    float distanceBanditxBullet = dist(b.location.x, b.location.y, banditCharacter.location.x, banditCharacter.location.y);
+    if (distanceBanditxBullet < b.size.y + banditCharacter.size) {
+      allyBullets.remove(b);
+      if (banditCharacter.invinc == false) {
+        banditCharacter.health -= 1;
+        banditCharacter.invinc = true;
+      }
+    }
+
+    //Loop through each index of the array trees with i2
+    for (int i2 = 0; i2 < trees.length; i2++) {
+
+      //Make a float to calculate the distance between the current bullet's location (b) and the current tree's (i2)-
+      // -location in the loop.
+      float distanceTreexBullet = dist(b.location.x, b.location.y, trees[i2].location.x, trees[i2].location.y);
+
+      //If the distance is less than the size of the current bullet and tree, remove the bullet.
+      if (distanceTreexBullet < b.size.y + trees[i2].size/2) {
+        allyBullets.remove(b);
+      }
+    }
+  }
+}
+
+void enemyBulletMechanics() {
+  if (banditCharacter.shootTimer() == true) {
+    banditBullets.add(new Bullet(banditCharacter.location.x, banditCharacter.location.y));
+  }
+  for (int i = 0; i < banditBullets.size(); i++) {
+    Bullet bb = banditBullets.get(i);
+    bb.drawBullet();
+    bb.moveBullet();
+    bb.speedUpBullet();
+    
+        //Loop through each index of the array trees with i2
+    for (int i2 = 0; i2 < trees.length; i2++) {
+
+      //Make a float to calculate the distance between the current bullet's location (b) and the current tree's (i2)-
+      // -location in the loop.
+      float distanceTreexBanditBullet = dist(bb.location.x, bb.location.y, trees[i2].location.x, trees[i2].location.y);
+
+      //If the distance is less than the size of the current bullet and tree, remove the bullet.
+      if (distanceTreexBanditBullet < bb.size.y + trees[i2].size/2) {
+        banditBullets.remove(bb);
+      }
+    }
+    if (bb.location.y > height) {
+      banditBullets.remove(bb);
+    }
+  }
 }
