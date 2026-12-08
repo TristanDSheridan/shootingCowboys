@@ -8,6 +8,9 @@ boolean youWin;
 
 //Sprites//
 PImage treeImage;
+PImage[] playerImage;
+PImage[] banditImage;
+PImage[] banditImageInvinc;
 
 //Bullets//
 ArrayList<Bullet> allyBullets = new ArrayList<Bullet>();
@@ -25,9 +28,23 @@ void setup() {
   //Setup Player
   rectMode(CENTER); //Set rectangles to CENTER drawing mode
   playerCharacter = new Player(200, 335); //Initialize the player's character
+  playerImage = new PImage[7];
+  playerImage[0] = loadImage("playeridle.png");
+  for (int i = 1; i < playerImage.length; i++) {
+    playerImage[i] = loadImage("playerwalk" + (i) + ".png");
+  }
 
   //Setup Bandit
   banditCharacter = new Bandit(200, 50); //Initialize the enemy bandit.
+  banditImage = new PImage[7];
+  banditImage[0] = loadImage("banditidle.png");
+  banditImageInvinc = new PImage[7];
+  banditImageInvinc[0] = loadImage("banditInvincIdle.png");
+  for (int i = 1; i < banditImage.length; i++) {
+    banditImage[i] = loadImage("banditwalk" + (i) + ".png");
+    banditImageInvinc[i] = loadImage("banditInvincWalk" + (i) + ".png");
+  }
+  
 
   //Setup Trees
   treeImage = loadImage("tree stump.png"); //Initialize the tree sprite
@@ -40,6 +57,9 @@ void setup() {
   //Credits://
   //Tree Stump image by ConcernedApe, creator of Stardew Valley.
   //Sprite downloaded from spriters-resource.com: https://www.spriters-resource.com/pc_computer/stardewvalley/asset/88632/
+  
+  //Cowboy sprites by Square for game: Live-A-Live.
+  //Sprites downloaded from spriters-resource.com: https://www.spriters-resource.com/nintendo_switch/livealive/asset/179993/
 }
 
 void draw() {
@@ -154,7 +174,7 @@ void keyReleased() {
 }
 
 void drawBackground1() {
-  background(31, 164, 70); //Set background to Green
+  background(31, 164, 70); //Set background to beige
   fill(252, 240, 178); //Beige
   rect(198, 200, 405, 100);//Draw the sandpit
   fill(26, 123, 255); //Blue

@@ -1,42 +1,47 @@
 class Player {
- 
+
   //Declaration Zone//
-  
+
   PVector location; //PVector that tracks the player's location
   PVector acceleration; //PVector that tracks the player's movement speed
   float size; //float for the size of the player
-  color c; //colour for the player (might replace with sprites)
+  int walkingFrame; //Keeps track of the current walking frame
   boolean moveLeft; //Boolean variable to keep track of if moving left is true
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   boolean moveUp; //Boolean variable to keep track of if moving up
   boolean moveDown; //Boolean variable to keep track of if moving down
   float health;
-  
-///////////////////////
+
+  ///////////////////////
   //Constructor:
   Player(float tempX, float tempY) {
     location = new PVector(tempX, tempY); //Initialize the location
     health = 5; //Set player health to 5
     acceleration = new PVector (3, 3); //Initialize the acceleration
     size = 25; //Initialize the size
-    c = color(0, 200, 255); //Initialize the color
     moveLeft = false; //Start the left movement as false
     moveRight = false; // Start the right movement as false
   }
 
   // Function to draw the player character
   void drawPlayer() {
-    fill(c);
-    rect(location.x, location.y, size, size);
+    if (moveLeft || moveRight || moveUp || moveDown) {
+      image(playerImage[walkingFrame], location.x, location.y);
+      if (frameCount % 10 == 0) {
+        walkingFrame = (walkingFrame + 1) % playerImage.length;
+      }
+    } else {
+      image(playerImage[0], location.x, location.y);
+    }
   }
 
   //Function to move the player only when specific keys are pressed
   void movePlayer() {
-    
+
     PVector direction = new PVector(0, 0); //Temporary PVector to keep track of a standardized to 1 movement system
-    
+
     //If moving a certain direction, change the direction variables to either be + or - 1.
-    
+
     if (moveLeft) {
       direction.x -= 1;
     }
@@ -50,11 +55,10 @@ class Player {
     if (moveDown) {
       direction.y += 1;
     }
-    
-    direction.normalize(); //Normalize the vector so that if moving diagonally, you are not moving faster. 
+
+    direction.normalize(); //Normalize the vector so that if moving diagonally, you are not moving faster.
     direction.mult(acceleration.x); //Multiply the normalized direction by the acceleration speed to move at desired speed
-    location.add(direction); //Add the accelerated direction move into location. 
-    
+    location.add(direction); //Add the accelerated direction move into location.
   }
   //check boundaries
   void checkBounds() {
