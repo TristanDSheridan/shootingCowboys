@@ -9,6 +9,7 @@ class Bandit {
   color normalCol; //colour for the Bandit (might replace with sprites)
   color hurtCol; //colour for when the bandit gets hurt and is invincible
   boolean invinc; //Boolean for when the bandit is hit and has invicibility
+  float invincTimer; //A timer to keep track of when invicibility ends
   boolean moveLeft; //Boolean variable to keep track of if moving left is true
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   float health; //Float for the Bandit's health value.
@@ -22,18 +23,19 @@ class Bandit {
     velocity = new PVector(2, 2); //initialize the speed of movement
     acceleration = new PVector(0.2, 0.2); //initialize the acceleration value
     normalCol = color(255, 50, 0); //initilize the colour as red
-    hurtCol = color(149, 27, 0);
+    hurtCol = color(149, 27, 0, 150);
     size = 25; //Initialize the size
     moveLeft = true; //Set moving left to true initially
     moveRight = false; //Set moving right to false initially
     health = 5; // Set Bandit health to 5
+    
   }
 
   void drawBandit() {
-    if (!invinc) {
-      fill(normalCol);
-    } else {
+    if (invinc) {
       fill(hurtCol);
+    } else {
+      fill(normalCol);
     }
     rect(location.x, location.y, size, size);
   }
@@ -54,6 +56,16 @@ class Bandit {
     } else if (location.x + size/2 > width) {
       moveRight = false;
       moveLeft = true;
+    }
+  }
+
+//Timer to keep track of the invincibility. Removes invincibility status after a few seconds. 
+  void invincCooldown() {
+    if (invincTimer > 240) {
+      invinc = false;
+      invincTimer = 0;
+    } else {
+      invincTimer++;
     }
   }
 }
