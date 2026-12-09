@@ -1,18 +1,23 @@
 ////Declaration Space////
-//Locations//
-Player playerCharacter; //Create a player character variable.
-Bandit banditCharacter;
-Tree[] trees = new Tree[4];
+//Game States//
 boolean gameOver;
 boolean youWin;
 
 //Sprites//
+Tree[] trees = new Tree[4];
 PImage treeImage;
 
+//Background//
+PImage backgroundImage;
+
+//Player//
+Player playerCharacter; //Create a player character variable.
 PImage[] playerImage;
 PImage[] playerLivesUI;
 livesCounter playerLives;
 
+//Bandit//
+Bandit banditCharacter;
 PImage[] banditImage;
 PImage[] banditImageInvinc;
 PImage[] banditLivesUI;
@@ -73,12 +78,18 @@ void setup() {
   trees[2] = new Tree(150, 280); //Initialize the Bottom-Left Tree
   trees[3] = new Tree(250, 280); //Initialize the Bottom-Right tree
 
+  //Setup Background
+  backgroundImage = loadImage("background.png"); //Initalize the background
+
   //Credits://
   //Tree Stump image by ConcernedApe, creator of Stardew Valley.
   //Sprite downloaded from spriters-resource.com: https://www.spriters-resource.com/pc_computer/stardewvalley/asset/88632/
 
   //Cowboy sprites by Square for game: Live-A-Live.
   //Sprites downloaded from spriters-resource.com: https://www.spriters-resource.com/nintendo_switch/livealive/asset/179993/
+
+  //Background created by me using Dungeondraft by Megasploot:
+  //https://dungeondraft.net
 }
 
 void draw() {
@@ -198,11 +209,7 @@ void keyReleased() {
 }
 
 void drawBackground1() {
-  background(31, 164, 70); //Set background to beige
-  fill(252, 240, 178); //Beige
-  rect(198, 200, 405, 100);//Draw the sandpit
-  fill(26, 123, 255); //Blue
-  rect(198, 200, 405, 20); //Draw the River
+  image(backgroundImage, width/2, height/2);
 }
 
 //Ally bullet mechanics//
