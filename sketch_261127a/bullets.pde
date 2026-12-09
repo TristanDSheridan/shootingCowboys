@@ -11,7 +11,7 @@ class Bullet {
   Bullet(float tempX, float tempY) { 
     location = new PVector(tempX, tempY); //Make locatioin a new PVector which accepts tempX and tempY
     velocity = new PVector(0.5, 0.5); //Set the velocity PVector values
-    acceleration = new PVector(0.1, 0.1); //Set the acceleration PVector values
+    acceleration = new PVector(0.5, 0.5); //Set the acceleration PVector values
     size = new PVector(3, 8); //Set the size of the bullets
     allyCol = color(255, 255, 0); //Set the colour of the player's bullets to yellow 
     enemyCol = color(255, 180, 0); //Set the colour of the bandit's bullets too orange
