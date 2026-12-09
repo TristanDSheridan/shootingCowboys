@@ -9,6 +9,10 @@ PImage congrats;
 Tree[] trees = new Tree[4];
 PImage treeImage;
 
+//Controls//
+PImage controls;
+int showControlsTimer;
+
 //Background//
 PImage backgroundImage;
 
@@ -54,11 +58,8 @@ void setup() {
     playerLivesUI[i] = loadImage("X" + (i) + ".png");
     banditLivesUI[i] = loadImage("BX" + (i) + ".png");
   }
-
   playerLives = new livesCounter(50, 370, "Player");
   banditLives = new livesCounter(50, 20, "Bandit");
-
-
 
   //Setup Bandit
   banditCharacter = new Bandit(200, 50); //Initialize the enemy bandit.
@@ -71,6 +72,8 @@ void setup() {
     banditImageInvinc[i] = loadImage("banditInvincWalk" + (i) + ".png");
   }
 
+  //Setup control scheme image //
+  controls = loadImage("wasd.png");
 
   //Setup Trees
   treeImage = loadImage("tree stump.png"); //Initialize the tree sprite
@@ -82,7 +85,7 @@ void setup() {
 
   //Setup Background
   backgroundImage = loadImage("background.png"); //Initalize the background
-  
+
   // Setup Win / Lose screens //
   youLose = loadImage("youLose.png");
   congrats = loadImage("youWin.png");
@@ -118,6 +121,7 @@ void draw() {
     }
 
     //Player//
+    showControls();
     playerCharacter.movePlayer(); //Call function to move player
     playerCharacter.drawPlayer(); //Call function to draw the player
     playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
@@ -219,6 +223,14 @@ void keyReleased() {
 void drawBackground1() {
   image(backgroundImage, width/2, height/2);
 }
+
+void showControls() {
+  if (showControlsTimer < 240) {
+    image(controls, playerCharacter.location.x, playerCharacter.location.y);
+    showControlsTimer++;
+  }
+}
+
 
 //Ally bullet mechanics//
 //Loop through every bullet with int i
