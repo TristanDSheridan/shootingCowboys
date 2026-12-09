@@ -1,37 +1,37 @@
 ////Declaration Space////
 //Game States//
-boolean gameOver;
-PImage youLose;
-boolean youWin;
-PImage congrats;
+boolean gameOver; //Boolean that keeps track of if the game has been lost
+PImage youLose; //variable that holds the "you lose" image
+boolean youWin; //Boolean that keeps track of if the game has been won
+PImage congrats; //variable that holds the "you win" image
 
 //Sprites//
-Tree[] trees = new Tree[4];
-PImage treeImage;
+Tree[] trees = new Tree[4]; //Array of tree objects
+PImage treeImage; //variable that holds the tree image
 
 //Controls//
-PImage controls;
-int showControlsTimer;
+PImage controls; //variable that holds the control scheme image
+int showControlsTimer; //timer that keeps track of how long the control scheme image stays on screen
 
 //Background//
-PImage backgroundImage;
+PImage backgroundImage; //Variable that holds the background image
 
 //Player//
 Player playerCharacter; //Create a player character variable.
-PImage[] playerImage;
-PImage[] playerLivesUI;
-livesCounter playerLives;
+PImage[] playerImage; //array that holds the player's character sprites
+PImage[] playerLivesUI; //array that holds the player lives sprites
+livesCounter playerLives; //player lives object of the lives counter, to be used for the player
 
 //Bandit//
-Bandit banditCharacter;
-PImage[] banditImage;
-PImage[] banditImageInvinc;
-PImage[] banditLivesUI;
-livesCounter banditLives;
+Bandit banditCharacter; //Create the bandit character varaible.
+PImage[] banditImage; //array that holds the bandit's character sprites
+PImage[] banditImageInvinc; //array that holds the bandit's character sprites when invincible
+PImage[] banditLivesUI; //array that holds the bandit lives sprites
+livesCounter banditLives; //bandit lives object of the lives counter, to be used for the bandit
 
 //Bullets//
-ArrayList<Bullet> allyBullets = new ArrayList<Bullet>();
-ArrayList<Bullet> banditBullets = new ArrayList<Bullet>();
+ArrayList<Bullet> allyBullets = new ArrayList<Bullet>(); //Create an array list of type Bullet for the player's bullets
+ArrayList<Bullet> banditBullets = new ArrayList<Bullet>(); //Create an array list of type Bullet for the bandit's bullets
 
 /////////////////////////
 
@@ -39,41 +39,41 @@ void setup() {
   size(400, 400); //Set the size of the window
 
   //Setup game state
-  gameOver = false;
-  youWin = false;
+  gameOver = false; //set gameOver to be intially false
+  youWin = false; //set youWin to be initially false
 
   //Setup Player //
   rectMode(CENTER); //Set rectangles to CENTER drawing mode
   playerCharacter = new Player(200, 335); //Initialize the player's character
-  playerImage = new PImage[7];
-  playerImage[0] = loadImage("playeridle.png");
-  for (int i = 1; i < playerImage.length; i++) {
+  playerImage = new PImage[7]; //Load the playerImage array with 7 blank array slots
+  playerImage[0] = loadImage("playeridle.png"); //Assign the first index of playerImage with the idle pose
+  for (int i = 1; i < playerImage.length; i++) { //Assign the rest of the indexes with walking frames using a for loop.
     playerImage[i] = loadImage("playerwalk" + (i) + ".png");
   }
 
   //Setup player & bandit lives ui //
-  playerLivesUI = new PImage[6];
-  banditLivesUI = new PImage[6];
-  for (int i = 0; i < playerLivesUI.length; i++) {
+  playerLivesUI = new PImage[6]; //Create 6 slots in an array for the playerLives visual element
+  banditLivesUI = new PImage[6]; //Create 6 slots in an array for the banditLives visual element
+  for (int i = 0; i < playerLivesUI.length; i++) { //load each element with their respective images, cycling through with i
     playerLivesUI[i] = loadImage("X" + (i) + ".png");
     banditLivesUI[i] = loadImage("BX" + (i) + ".png");
   }
-  playerLives = new livesCounter(50, 370, "Player");
-  banditLives = new livesCounter(50, 20, "Bandit");
+  playerLives = new livesCounter(50, 370, "Player"); //Create the actual playerLives functionality
+  banditLives = new livesCounter(50, 20, "Bandit"); //Create the actual banditLives functionality
 
   //Setup Bandit
   banditCharacter = new Bandit(200, 50); //Initialize the enemy bandit.
-  banditImage = new PImage[7];
-  banditImage[0] = loadImage("banditidle.png");
-  banditImageInvinc = new PImage[7];
-  banditImageInvinc[0] = loadImage("banditInvincIdle.png");
-  for (int i = 1; i < banditImage.length; i++) {
+  banditImage = new PImage[7]; // load the array banditImage to hold 7 PImages for normal status
+  banditImage[0] = loadImage("banditidle.png"); //Set the first index to be the idle pose
+  banditImageInvinc = new PImage[7]; //load the array banditImageInvinc to hold 7 PImages for invincible status
+  banditImageInvinc[0] = loadImage("banditInvincIdle.png"); //Set the first index to be the invincible idle pose
+  for (int i = 1; i < banditImage.length; i++) { //Loop through each index and set them to their respective images
     banditImage[i] = loadImage("banditwalk" + (i) + ".png");
     banditImageInvinc[i] = loadImage("banditInvincWalk" + (i) + ".png");
   }
 
   //Setup control scheme image //
-  controls = loadImage("wasd.png");
+  controls = loadImage("wasd.png"); //Load the wasd.png into the controls varaible
 
   //Setup Trees
   treeImage = loadImage("tree stump.png"); //Initialize the tree sprite
@@ -87,8 +87,8 @@ void setup() {
   backgroundImage = loadImage("background.png"); //Initalize the background
 
   // Setup Win / Lose screens //
-  youLose = loadImage("youLose.png");
-  congrats = loadImage("youWin.png");
+  youLose = loadImage("youLose.png"); //Load the youLose image into the youLose variable.
+  congrats = loadImage("youWin.png"); //Load the youWin image into the congrats variable.
 
   //Credits://
   //Tree Stump image by ConcernedApe, creator of Stardew Valley.
@@ -102,47 +102,54 @@ void setup() {
 }
 
 void draw() {
-
+  //If gameOver is true, display the game over screen //
   if (gameOver == true) {
-    fill(200);
-    rect(width/2, height/2, 300, 300);
-    image(youLose, width/2, height/2);
-  } else if ( youWin == true) {
-    fill(200);
-    rect(width/2, height/2, 300, 300);
-    image(congrats, width/2, height/2);
-  } else {
+    fill(200); //Grey
+    rect(width/2, height/2, 300, 300); //Rectangle that covers most of the screen
+    image(youLose, width/2, height/2); //Display the youLose image on top of the box
+  }
+  // If youWin is true, display the win screen //
+  else if ( youWin == true) {
+    fill(200); //Grey
+    rect(width/2, height/2, 300, 300); //Rectangle that covers most of the screen
+    image(congrats, width/2, height/2); //Display the youWin image on top of the box.
+  }
+  // Otherwise, continue the game loop //
+  else {
 
-    drawBackground1();
+    drawBackground1(); //function to draw the background
 
     //Draw each tree using for loop//
     for (int i = 0; i < trees.length; i++) {
       trees[i].drawTree();
     }
 
-    //Player//
-    showControls();
+    //Player Load Area//
+    showControls(); //Call the function to display the movement controls
     playerCharacter.movePlayer(); //Call function to move player
     playerCharacter.drawPlayer(); //Call function to draw the player
-    playerCharacter.checkBounds(); //Makes sure the player cannot leave the screen
-    allyBulletMechanics(); //Handle all the shooting mechanics
-    playerLives.checkImage();
-    playerLives.drawCounter();
+    playerCharacter.checkBounds(); //Function that makes sure the player cannot leave the screen
+    allyBulletMechanics(); //Function which handle all the ally bullet mechanics
+    playerLives.checkImage(); //Function that checks if the playerLives ui element needs updating
+    playerLives.drawCounter(); //Function that draws the updated playerLives ui element
 
-    //Bandit//
-    banditCharacter.returnToCenter(); //Return the bandit to center if hit or a random variable tells it to
+    //Bandit Load Area//
+    banditCharacter.returnToCenter(); //Return the bandit to center if hit or if randomly told to
     banditCharacter.moveBandit(); //Call function to move the Bandit
     banditCharacter.drawBandit(); //Call function to draw the Bandit
     banditCharacter.checkBounds(); //Makes sure the bandit cannot leave the screen
-    banditCharacter.invincCooldown(); //
-    enemyBulletMechanics();
-    banditLives.checkImage();
-    banditLives.drawCounter();
+    banditCharacter.invincCooldown(); //Runs the bandit's invincibility cooldown mechanic
+    enemyBulletMechanics(); //Handles the bullets for the Bandit
+    banditLives.checkImage(); //Function that checks if the banditLives ui element needs updating
+    banditLives.drawCounter(); //Function that draws the updated banditLives ui element
   }
+
+  //Check to see if the bandit has been defeated (health <= 0)
   if (banditCharacter.health <= 0) {
     youWin = true;
   }
 
+  //Check to see if the player has been defeated (health <= 0)
   if (playerCharacter.health <= 0) {
     gameOver = true;
   }
@@ -151,7 +158,7 @@ void draw() {
 
 void keyPressed() {
 
-  // Movement //
+  // Player Movement //
 
   // if the a key is pressed or the LEFT arrowkey, set moveLeft function inside the class to true
   if (key == 'a' || key == 'A' || keyCode == LEFT) {
@@ -182,23 +189,23 @@ void keyPressed() {
   }
 
 
-  //Restart the game //
+  //Restart the game with r, but only if the game has been lost/won //
   if ((key == 'r' || key == 'R') && (gameOver || youWin)) {
-    gameOver = false;
-    youWin = false;
-    banditCharacter.health = 5;
-    playerCharacter.health = 5;
+    gameOver = false; //Set the gameOver state back to false
+    youWin = false; //Set the win state back to false
+    banditCharacter.health = 5; //Set the bandit's health back to 5
+    playerCharacter.health = 5; //Set the player's health back to 5
     playerCharacter = new Player(200, 335); //Remake the player's character
     banditCharacter = new Bandit(200, 50); //Remakle the Bandit
-    allyBullets = new ArrayList<Bullet>();
-    banditBullets = new ArrayList<Bullet>();
+    allyBullets = new ArrayList<Bullet>(); //Remake the ally bullet arraylist to remove existing bullets
+    banditBullets = new ArrayList<Bullet>(); //Remake the bandit bullet array list to remove existing bullets
   }
 }
 
 
 void keyReleased() {
 
-  // Movement //
+  // Player Movement //
 
   //if the a key is released or the LEFT arrowkey, set moveLeft function inside the class to false
   if (key == 'a' || key == 'A' || keyCode == LEFT) {
@@ -220,10 +227,12 @@ void keyReleased() {
   }
 }
 
+//Function that draws the background image
 void drawBackground1() {
   image(backgroundImage, width/2, height/2);
 }
 
+//Function that makes the control scheme appear while the timer is still less than a few seconds
 void showControls() {
   if (showControlsTimer < 240) {
     image(controls, playerCharacter.location.x, playerCharacter.location.y);
@@ -247,10 +256,12 @@ void allyBulletMechanics() {
       allyBullets.remove(b);
     }
 
-    //If the bullet hits the bandit, remove the bullet and the bandit's health lowers.
+    //If the bullet hits the bandit, remove the bullet.
     float distanceBanditxBullet = dist(b.location.x, b.location.y, banditCharacter.location.x, banditCharacter.location.y);
     if (distanceBanditxBullet < b.size.y + banditCharacter.size) {
       allyBullets.remove(b);
+      //If the bandit is hit and he is not already invincible, remove a health point, add more speed to his movement, -
+      //-make him shoot more often and set his invincible status to true.
       if (banditCharacter.invinc == false) {
         banditCharacter.health -= 1;
         banditCharacter.velocity.add(banditCharacter.acceleration);
@@ -274,15 +285,19 @@ void allyBulletMechanics() {
   }
 }
 
+//Enemy bullet mechanics //
+//Loop through every bullet with int i
 void enemyBulletMechanics() {
+
+  //If the shoot timer has reset, shoot (create) a new bullet
   if (banditCharacter.shootTimer() == true) {
     banditBullets.add(new Bullet(banditCharacter.location.x, banditCharacter.location.y));
   }
   for (int i = 0; i < banditBullets.size(); i++) {
-    Bullet bb = banditBullets.get(i);
-    bb.moveBullet();
-    bb.drawBullet();
-    bb.speedUpBullet();
+    Bullet bb = banditBullets.get(i); //Make bb carry the value of the current bullet in banditBullets array
+    bb.moveBullet(); //Move the current bullet
+    bb.drawBullet(); //Draw the current bullet
+    bb.speedUpBullet(); //Speed the current bullet up
 
     //Loop through each index of the array trees with i2
     for (int i2 = 0; i2 < trees.length; i2++) {

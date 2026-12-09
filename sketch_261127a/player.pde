@@ -10,7 +10,7 @@ class Player {
   boolean moveRight;  //Boolean variable to keep track of if moving right is true
   boolean moveUp; //Boolean variable to keep track of if moving up
   boolean moveDown; //Boolean variable to keep track of if moving down
-  int health;
+  int health; //Int for keeping track of player health
 
   ///////////////////////
   //Constructor:
@@ -25,12 +25,12 @@ class Player {
 
   // Function to draw the player character
   void drawPlayer() {
-    if (moveLeft || moveRight || moveUp || moveDown) {
-      image(playerImage[walkingFrame], location.x, location.y);
-      if (frameCount % 10 == 0) {
-        walkingFrame = (walkingFrame + 1) % playerImage.length;
+    if (moveLeft || moveRight || moveUp || moveDown) { //If the player is currently moving
+      image(playerImage[walkingFrame], location.x, location.y); //Make the player sprite loop through the playerImage index according to walkingFrame
+      if (frameCount % 10 == 0) { //If the framecount reaches 10, reset using modulo
+        walkingFrame = (walkingFrame + 1) % playerImage.length; //walkingFrame variable which counts up then resets when it reaches the end of the playerImage array.
       }
-    } else {
+    } else { //If the player is not moving, play the idle sprite at array index [0]
       image(playerImage[0], location.x, location.y);
     }
   }
@@ -62,7 +62,7 @@ class Player {
   }
   //check boundaries
   void checkBounds() {
-    location.x = constrain(location.x, 0 + size/2, width - size/2);
-    location.y = constrain(location.y, 230, height - size/2);
+    location.x = constrain(location.x, 0 + size/2, width - size/2); //constrain the player's location.x to the x value of the screen
+    location.y = constrain(location.y, 230, height - size/2); //constrain the player's location.,y to the y value of the screen
   }
 }
