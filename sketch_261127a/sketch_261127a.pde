@@ -1,7 +1,9 @@
 ////Declaration Space////
 //Game States//
 boolean gameOver;
+PImage youLose;
 boolean youWin;
+PImage congrats;
 
 //Sprites//
 Tree[] trees = new Tree[4];
@@ -80,6 +82,10 @@ void setup() {
 
   //Setup Background
   backgroundImage = loadImage("background.png"); //Initalize the background
+  
+  // Setup Win / Lose screens //
+  youLose = loadImage("youLose.png");
+  congrats = loadImage("youWin.png");
 
   //Credits://
   //Tree Stump image by ConcernedApe, creator of Stardew Valley.
@@ -97,9 +103,11 @@ void draw() {
   if (gameOver == true) {
     fill(200);
     rect(width/2, height/2, 300, 300);
+    image(youLose, width/2, height/2);
   } else if ( youWin == true) {
     fill(200);
     rect(width/2, height/2, 300, 300);
+    image(congrats, width/2, height/2);
   } else {
 
     drawBackground1();
